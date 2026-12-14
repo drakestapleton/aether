@@ -1,0 +1,9 @@
+AETHER_M5_START
+PASS dual_path_f64_vs_bigrat
+PASS six_exp_standard_admissible
+PASS six_exp_perturbed_and_compensating
+SWEEP_1000 total=1000 admissible=18 excluded=982 blind_cross_caught=164
+PASS sweep_1000_exact_classification
+PASS exact_five_channel_inversion
+AETHER_M5_DIGEST=0x4f8d269d102e2cc8
+AETHER_M5_PASS

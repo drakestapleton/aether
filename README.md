@@ -4,7 +4,7 @@ Defaults: `scope: CPU_ONLY`, `gpu_verdict: NOT_RUN`, `xid_delta: N/A`, `sorry_co
 
 **What this unlocks:** Instead of assuming every appearance of the speed of light `c` across electromagnetism, relativity, quantum mechanics, and gravity represents the same physical mechanism, Project AETHER keeps every speed role distinct until forced equal by explicit postulates or real experimental bounds. Even if all sectors ultimately coincide, the result is a machine-checked map showing exactly which assumptions force equality, which experiments constrain it, and which variations are unobservable unit conventions.
 
-**Current Status:** Milestones 1 through 4 are **COMPLETE** (`CPU_ONLY`, `gpu_verdict: NOT_RUN`, `XID_DELTA: N/A`). Milestones 5 through 6 are **PLANNED** and not yet run.
+**Current Status:** Milestones 1 through 5 are **COMPLETE** (`CPU_ONLY`, `gpu_verdict: NOT_RUN` for M1-M4, `gpu_verdict: BLOCKED_HARDWARE` for M5 live Spark GB10 `vfio-pci` quarantine, `XID_DELTA: N/A`). Milestone 6 is **PLANNED** and not yet run.
 
 ## 6-Speed Decomposition & Dimensionless Invariants
 
@@ -61,13 +61,26 @@ We separate `c` into six internal sector roles and five independent dimensionles
 3. **Cross-Node Parity & Receipt ([docs/evidence/m4_receipt.md](docs/evidence/m4_receipt.md)):**
    - Bit-exact canonical output (`AETHER_M4_DIGEST=0x2897759759c513c8`) across Apple Silicon ARM64 Mach-O and DGX Spark AArch64 static ELF, audited `PASS` by `Astra 6.3`.
 
-## Reproducing Milestones 1 through 4
+## Milestone 5 Verified Results (Dual-Pathway Exact vs `f64`, 6 Experimental Models & Blind Reconstruction)
+
+1. **Pure-`OM-2` Dual-Pathway & 1,000-Point 5D Sweep ([src/aether_experiments.om](src/aether_experiments.om), [specs/m5_experiments.tsv](specs/m5_experiments.tsv)):**
+   - Demonstrates native IEEE-754 `f64` cancellation (`1 + 2^-54 - 1 = 0.0`, false singular `det = 0.0`) versus exact 480-bit `BigRat` separation (`2^-54 != 0`, exact `(x=-2, y=5)`).
+   - Evaluates 6 forward observables (`O_1..O_6` with `O_6 = -(1+O_1)*O_2`) across a 1,000-point 5D exact rational grid (`total=1000 admissible=18 excluded=982 blind_cross_caught=164`), verifies compensating Rainville (`O_2=O_6=0, mask=29`) and GW170817 (`O_3=0, mask=33`) degeneracies, and performs observable-only reconstruction with certified `RatInterval` containment.
+2. **Cryptographic Blind Reconstruction ([src/aether_m5_blind_verify.om](src/aether_m5_blind_verify.om), [docs/evidence/m5_blind_commit.sha256](docs/evidence/m5_blind_commit.sha256)):**
+   - An isolated `Astra 6.3` worker blindly recovered all 5 exact reduced rationals (`eta_1=999/1000`, `eta_2=1000/997`, `eta_GW=991/1000`, `eta_kappa=1003/1000`, `eta_Q=499/500`, `O_6_check=MATCH`), verified 5/5 and 6/6 in Pure-`OM-2`.
+3. **Lean `4.36.0` Reconstruction Proofs ([proofs/AetherReconstructionLaw.lean](proofs/AetherReconstructionLaw.lean)):**
+   - `10` core theorems + `10` signed-`Int` broken-model negative controls (`0 sorry`, `0 native_decide`, `-DwarningAsError=true`, standard core axioms only), plus [proofs/NegativeCompileCheckM5.lean.in](proofs/NegativeCompileCheckM5.lean.in) failing `lean --stdin` (`exit 1`).
+4. **Cross-Node Parity & Receipt ([docs/evidence/m5_receipt.md](docs/evidence/m5_receipt.md)):**
+   - Bit-exact canonical output (`AETHER_M5_DIGEST=0x4f8d269d102e2cc8`) across Apple Silicon ARM64 Mach-O and DGX Spark AArch64 static ELF, audited `PASS` by `Astra 6.3`.
+
+## Reproducing Milestones 1 through 5
 
 ```sh
 sh scripts/verify_m1.sh
 sh scripts/verify_m2.sh
 sh scripts/verify_m3.sh
 sh scripts/verify_m4.sh
+sh scripts/verify_m5.sh
 shasum -a 256 -c docs/evidence/SHA256SUMS.txt
 ```
 

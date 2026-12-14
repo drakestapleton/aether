@@ -1,0 +1,15 @@
+# Project AETHER M5 Blind Reconstruction Challenge
+# Forward model (positive ratios eta_1, eta_2, eta_GW, eta_kappa, eta_Q > 0):
+#   O_1 = eta_1^2 - 1
+#   O_2 = 1 / (eta_1^2 * eta_2^2) - 1
+#   O_3 = eta_GW / eta_1 - 1
+#   O_4 = 1 / (eta_2^2 * eta_kappa^4) - 1
+#   O_5 = eta_Q^2 / eta_1 - 1
+#   O_6 = eta_1^2 - 1 / eta_2^2
+# Reconstruct exact reduced rationals (eta_1, eta_2, eta_GW, eta_kappa, eta_Q) and verify O_6.
+O_1=-1999/1000000
+O_2=-3992/998001
+O_3=-8/999
+O_4=-18045108081/1012054108081
+O_5=-749/249750
+O_6=499/125000

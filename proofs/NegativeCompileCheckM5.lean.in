@@ -1,0 +1,14 @@
+-- Negative compile check M5: must be REJECTED by Lean 4.36.0
+-- Attempts to deduce cGW1 = cGW2 from {O_1, O_2, O_4, O_5, O_6} without O_3.
+
+theorem broken_deduce_cGW_without_gw_channel
+    (cSR cEM cE cGW1 cGW2 cK cQ : Int)
+    (hSR : 0 < cSR) (hEM : 0 < cEM) (hE : 0 < cE)
+    (hGW1 : 0 < cGW1) (hGW2 : 0 < cGW2) (hK : 0 < cK) (hQ : 0 < cQ)
+    (hO1 : cEM * cEM = cSR * cSR)
+    (hO2 : cE * cE = cEM * cEM)
+    (hO4 : cSR * cSR * (cE * cE) = cK * cK * (cK * cK))
+    (hO5 : cQ * cQ = cEM * cSR)
+    (hO6 : cEM * cEM - cE * cE = 0) :
+    cGW1 = cGW2 := by
+  omega

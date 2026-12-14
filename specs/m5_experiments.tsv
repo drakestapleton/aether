@@ -1,0 +1,15 @@
+# Project AETHER Milestone 5: Dual-Pathway Numerical Separation, 6 Experimental Forward Models & Blind Reconstruction
+# Note: M5_03..M5_08 Lean theorems prove exact zero-residual (O_i = 0) sector-equality characterizations under positive speeds;
+# src/aether_experiments.om evaluates representative order-of-magnitude synthetic envelopes (|O_1|<=2e-17, |O_2|<=4e-7, |O_3|<=3e-15, |O_4|<=2e-5, |O_5|<=1e-9, |O_6|<=1e-15).
+# Algebraic identity: O_6 = -(1 + O_1) * O_2.
+CLAIM_ID	SECTOR	CLASS_ID	PROVENANCE_TAG	EXPLICIT_ASSUMPTIONS	LEAN_THEOREM	NEG_CTRL
+M5_01	DualPath_Cancellation	3	NUMERICAL_ARTIFACT	IEEE-754 f64 collapses 1 + 2^-54 - 1 to 0.0 while exact BigRat preserves eps_n/q != 0 for q>0, eps_n!=0	exact_rational_separates_small_perturbation	neg_ctrl_truncation_collapses_small_eps
+M5_02	SmallDet_Vs_Singular	1	DERIVED_IDENTITY	Ill-conditioned det = 1/q > 0 (q = 2^54) has unique exact solution whereas det = 0 is algebraically singular	nonsingular_small_det_unique_solution	neg_ctrl_true_singular_unsolvable
+M5_03	Exp1_Optical_Cavity	5	EMPIRICALLY_CONSTRAINED	Zero-residual optical resonator O_1 = eta_1^2 - 1 = 0 pins eta_1 = 1 (synthetic envelope |O_1| <= 2e-17; Nagel 2015)	cavity_bound_pins_eta1_sq	neg_ctrl_cavity_excludes_eta1_shift
+M5_04	Exp2_Nuclear_Rainville	5	EMPIRICALLY_CONSTRAINED	Zero-residual nuclear E=mc^2 O_2 = 1/(eta_1^2*eta_2^2) - 1 = 0 pins eta_2 jointly with O_1 (envelope 4e-7; Rainville 2005)	rainville_joint_with_cavity_pins_eta2	neg_ctrl_rainville_alone_allows_compensating_shift
+M5_05	Exp3_GW170817_Multimessenger	5	EMPIRICALLY_CONSTRAINED	Zero-residual multimessenger O_3 = eta_GW/eta_1 - 1 = 0 pins eta_GW jointly with O_1 (envelope 3e-15; Abbott 2017)	gw170817_joint_with_cavity_pins_etaGW	neg_ctrl_gw170817_alone_allows_common_em_gw_shift
+M5_06	Exp4_GR_Cassini_Pulsar	5	EMPIRICALLY_CONSTRAINED	Zero-residual weak-field coupling O_4 = 1/(eta_2^2*eta_kappa^4) - 1 = 0 pins eta_kappa jointly with eta_2 (envelope 2e-5; Bertotti 2003)	gr_coupling_joint_with_eta2_pins_etaKappa	neg_ctrl_gr_coupling_alone_allows_eta2_kappa_tradeoff
+M5_07	Exp5_Quantum_Recoil_g2	5	EMPIRICALLY_CONSTRAINED	Zero-residual quantum recoil O_5 = eta_Q^2/eta_1 - 1 = 0 pins eta_Q jointly with O_1 (envelope 1e-9; Parker 2018)	quantum_recoil_joint_with_cavity_pins_etaQ	neg_ctrl_quantum_recoil_excludes_etaQ_shift
+M5_08	Exp6_UHECR_Cherenkov_Pair	5	EMPIRICALLY_CONSTRAINED	Zero-residual UHECR threshold O_6 = eta_1^2 - 1/eta_2^2 = -(1+O_1)*O_2 = 0 enforces (eta_1, eta_2) consistency (envelope 1e-15)	uhecr_consistency_identity	neg_ctrl_uhecr_detects_inconsistent_em_e_split
+M5_09	Joint_FiveChannel_Inversion	6	DISTINGUISHABLE_DEVIATION	Exact observables (O_1..O_5) with positive speeds uniquely reconstruct (eta_1, eta_2, eta_GW, eta_kappa, eta_Q)	five_channel_exact_reconstruction_unique	neg_ctrl_five_channel_separates_perturbed_model
+M5_10	Dropped_Channel_Blindness	4	OBSERVATIONAL_DEGENERACY	Observation set {O_1, O_2, O_4, O_5, O_6} (missing O_3) leaves eta_GW unconstrained despite O_6 consistency	missing_single_channel_unidentifiable	neg_ctrl_missing_gw_channel_blind

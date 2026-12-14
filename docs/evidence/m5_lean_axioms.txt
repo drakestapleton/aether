@@ -1,0 +1,20 @@
+'AetherReconstructionLaw.exact_rational_separates_small_perturbation' depends on axioms: [propext, Quot.sound]
+'AetherReconstructionLaw.nonsingular_small_det_unique_solution' depends on axioms: [propext, Quot.sound]
+'AetherReconstructionLaw.cavity_bound_pins_eta1_sq' depends on axioms: [propext, Quot.sound]
+'AetherReconstructionLaw.rainville_joint_with_cavity_pins_eta2' depends on axioms: [propext, Quot.sound]
+'AetherReconstructionLaw.gw170817_joint_with_cavity_pins_etaGW' depends on axioms: [propext, Quot.sound]
+'AetherReconstructionLaw.gr_coupling_joint_with_eta2_pins_etaKappa' depends on axioms: [propext, Quot.sound]
+'AetherReconstructionLaw.quantum_recoil_joint_with_cavity_pins_etaQ' depends on axioms: [propext, Quot.sound]
+'AetherReconstructionLaw.uhecr_consistency_identity' depends on axioms: [propext, Quot.sound]
+'AetherReconstructionLaw.five_channel_exact_reconstruction_unique' depends on axioms: [propext, Quot.sound]
+'AetherReconstructionLaw.missing_single_channel_unidentifiable' depends on axioms: [propext, Quot.sound]
+'AetherReconstructionLaw.neg_ctrl_truncation_collapses_small_eps' does not depend on any axioms
+'AetherReconstructionLaw.neg_ctrl_true_singular_unsolvable' does not depend on any axioms
+'AetherReconstructionLaw.neg_ctrl_cavity_excludes_eta1_shift' does not depend on any axioms
+'AetherReconstructionLaw.neg_ctrl_rainville_alone_allows_compensating_shift' does not depend on any axioms
+'AetherReconstructionLaw.neg_ctrl_gw170817_alone_allows_common_em_gw_shift' does not depend on any axioms
+'AetherReconstructionLaw.neg_ctrl_gr_coupling_alone_allows_eta2_kappa_tradeoff' does not depend on any axioms
+'AetherReconstructionLaw.neg_ctrl_quantum_recoil_excludes_etaQ_shift' does not depend on any axioms
+'AetherReconstructionLaw.neg_ctrl_uhecr_detects_inconsistent_em_e_split' does not depend on any axioms
+'AetherReconstructionLaw.neg_ctrl_five_channel_separates_perturbed_model' does not depend on any axioms
+'AetherReconstructionLaw.neg_ctrl_missing_gw_channel_blind' does not depend on any axioms
