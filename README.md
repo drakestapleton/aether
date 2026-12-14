@@ -4,7 +4,7 @@ Defaults: `scope: CPU_ONLY`, `gpu_verdict: NOT_RUN`, `xid_delta: N/A`, `sorry_co
 
 **What this unlocks:** Instead of assuming every appearance of the speed of light `c` across electromagnetism, relativity, quantum mechanics, and gravity represents the same physical mechanism, Project AETHER keeps every speed role distinct until forced equal by explicit postulates or real experimental bounds. Even if all sectors ultimately coincide, the result is a machine-checked map showing exactly which assumptions force equality, which experiments constrain it, and which variations are unobservable unit conventions.
 
-**Current Status:** Milestones 1 and 2 are **COMPLETE** (`CPU_ONLY`, `gpu_verdict: NOT_RUN`, `XID_DELTA: N/A`). Milestones 3 through 6 are **PLANNED** and not yet run.
+**Current Status:** Milestones 1 through 3 are **COMPLETE** (`CPU_ONLY`, `gpu_verdict: NOT_RUN`, `XID_DELTA: N/A`). Milestones 4 through 6 are **PLANNED** and not yet run.
 
 ## 6-Speed Decomposition & Dimensionless Invariants
 
@@ -42,11 +42,21 @@ We separate `c` into six internal sector roles and five independent dimensionles
 3. **Cross-Node Parity & Receipt ([docs/evidence/m2_receipt.md](docs/evidence/m2_receipt.md)):**
    - Bit-exact canonical output (`AETHER_M2_DIGEST=0x40decedf00346840`) across Apple Silicon ARM64 Mach-O and DGX Spark AArch64 static ELF.
 
-## Reproducing Milestones 1 and 2
+## Milestone 3 Verified Results (Atemporal / Clock-Free Reformulation)
+
+1. **Pure-`OM-2` Relational Clock Engine ([src/aether_atemporal.om](src/aether_atemporal.om), [specs/m3_assumptions.tsv](specs/m3_assumptions.tsv)):**
+   - Verifies monotonic clock-rate reparameterization invariance (`f > 0, w_j != 0`), same-sector EM cavity cancellation vs cross-sector (`EM/SR` and `GW/EM`) identifiability, Reichenbach one-way synchronization (`eps=0, 1` endpoints rejected), computed finite-tick `RatInterval` containment, and phase-wrapping aliasing vs doubled-sampling odd-tick separation.
+2. **Lean `4.36.0` Atemporal Proofs ([proofs/AetherAtemporal.lean](proofs/AetherAtemporal.lean)):**
+   - `9` core theorems + `7` signed-`Int` broken-model negative controls (`0 sorry`, `0 native_decide`, standard core axioms only), plus [proofs/NegativeCompileCheckM3.lean.in](proofs/NegativeCompileCheckM3.lean.in) failing `lean --stdin` (`exit 1`).
+3. **Cross-Node Parity & Receipt ([docs/evidence/m3_receipt.md](docs/evidence/m3_receipt.md)):**
+   - Bit-exact canonical output (`AETHER_M3_DIGEST=0xd8cdddb6788a84eb`) across Apple Silicon ARM64 Mach-O and DGX Spark AArch64 static ELF.
+
+## Reproducing Milestones 1 through 3
 
 ```sh
 sh scripts/verify_m1.sh
 sh scripts/verify_m2.sh
+sh scripts/verify_m3.sh
 shasum -a 256 -c docs/evidence/SHA256SUMS.txt
 ```
 

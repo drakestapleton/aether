@@ -1,0 +1,6 @@
+-- Deliberately broken M3 negative compilation control: same-sector EM clocks do NOT force c1 = c2.
+theorem broken_em_clocks_force_c1_eq_c2 :
+    ∀ c1 c2 L1 L2 : Int,
+      (c1 * L2) * (c2 * L1) = (c2 * L2) * (c1 * L1) → c1 = c2 := by
+  intro c1 c2 L1 L2 h
+  exact h

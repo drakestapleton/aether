@@ -1,0 +1,16 @@
+'reparam_phase_ratio_invariant' depends on axioms: [propext]
+'zero_ref_clock_unidentifiable' depends on axioms: [propext, Quot.sound]
+'em_clock_self_ratio_blind_to_cEM' depends on axioms: [propext]
+'cross_sector_clock_recovers_eta1' depends on axioms: [propext]
+'cross_sector_gw_em_recovers_ratio' depends on axioms: [propext]
+'reichenbach_roundtrip_invariant' depends on axioms: [propext, Quot.sound]
+'finite_tick_ratio_bracket_sound' depends on axioms: [propext, Quot.sound]
+'phase_aliasing_indistinguishable' depends on axioms: [propext]
+'doubled_sampling_separates_odd_ticks' depends on axioms: [propext, Quot.sound]
+'neg_ctrl_same_sector_clocks_indistinguishable_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'neg_ctrl_cross_sector_clocks_distinguish_eta1' depends on axioms: [propext, Quot.sound]
+'neg_ctrl_compensating_baseline_masks_eta1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'neg_ctrl_one_way_speed_convention_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'neg_ctrl_phase_aliasing_pair' does not depend on any axioms
+'neg_ctrl_doubled_sampling_breaks_aliasing' does not depend on any axioms
+'neg_ctrl_zero_ref_clock_invalid' depends on axioms: [propext, Classical.choice, Quot.sound]

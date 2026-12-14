@@ -1,0 +1,13 @@
+# Project AETHER Milestone 3: Atemporal / Clock-Free Reformulation Ledger
+# Conceptually motivated by omega-principia #57 (TimelessWheelerDeWittLaw) and #58 (TimelessShapeReggeLaw);
+# formally proved standalone in proofs/AetherAtemporal.lean.
+CLAIM_ID	SECTOR	CLASS_ID	PROVENANCE_TAG	EXPLICIT_ASSUMPTIONS	LEAN_THEOREM	NEG_CTRL
+M3_01	Relational_Phase_Reparam	2	CALIBRATION_CONVENTION	Monotonic positive clock-rate rescaling f > 0 with w_j != 0 preserves f*w_j != 0 and w_i/w_j	reparam_phase_ratio_invariant	neg_ctrl_zero_ref_clock_invalid
+M3_02	Same_Sector_EM_Clocks	4	OBSERVATIONAL_DEGENERACY	Two EM cavity clocks w_1=c_EM/L_1, w_2=c_EM/L_2 cancel c_EM identically	em_clock_self_ratio_blind_to_cEM	neg_ctrl_same_sector_clocks_indistinguishable_pair
+M3_03	Cross_Sector_Clocks_Eta1	6	DISTINGUISHABLE_DEVIATION	Ideal common-baseline L_0 > 0 EM vs causal-cone clocks recover eta_1 (unless compensated)	cross_sector_clock_recovers_eta1	neg_ctrl_compensating_baseline_masks_eta1
+M3_04	Cross_Sector_GW_EM_Ratio	6	DISTINGUISHABLE_DEVIATION	Ideal common-baseline L_0 > 0 GW vs EM clocks recover eta_GW/eta_1	cross_sector_gw_em_recovers_ratio	neg_ctrl_cross_sector_clocks_distinguish_eta1
+M3_05	Reichenbach_OneWay_Sync	2	CALIBRATION_CONVENTION	Admissible eps=p/q (0<p<q, T>0, L>0) gives positive one-way times and invariant T_rt	reichenbach_roundtrip_invariant	neg_ctrl_one_way_speed_convention_degenerate
+M3_06	Finite_Tick_Quantization	1	DERIVED_IDENTITY	Integer tick count k <= N_true < k+1 over exact N_ref > 0 brackets ratio in [k/(N_ref+1), (k+1)/N_ref]	finite_tick_ratio_bracket_sound	neg_ctrl_zero_ref_clock_invalid
+M3_07	Phase_Wrapping_Aliasing	4	OBSERVATIONAL_DEGENERACY	Integer-tick sampling mod M > 0 makes (a+M)*n == a*n (mod M) indistinguishable	phase_aliasing_indistinguishable	neg_ctrl_phase_aliasing_pair
+M3_08	Aliasing_Resolution_Split	6	DISTINGUISHABLE_DEVIATION	Doubled modulus 2M separates (a, a+M) iff n is odd (half-tick); even n stays aliased	doubled_sampling_separates_odd_ticks	neg_ctrl_doubled_sampling_breaks_aliasing
+M3_09	Zero_Ref_Clock_Singular	7	DERIVED_IDENTITY	Zero reference clock rate w_j = 0 collapses cross-multiplication and destroys identifiability	zero_ref_clock_unidentifiable	neg_ctrl_zero_ref_clock_invalid

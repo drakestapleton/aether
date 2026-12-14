@@ -1,0 +1,8 @@
+AETHER_M3_ENGINE_START
+PASS reparam_phase_ratio_invariance
+PASS clock_backreaction_self_blind_vs_cross_sector
+PASS reichenbach_oneway_convention_vs_roundtrip
+PASS finite_tick_quantization_interval_bracket
+PASS phase_wrapping_aliasing_and_doubled_split
+AETHER_M3_DIGEST=0xd8cdddb6788a84eb
+AETHER_M3_PASS
