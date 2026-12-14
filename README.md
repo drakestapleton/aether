@@ -1,10 +1,10 @@
 # Project AETHER: Reverse Engineering the Speed of Light
 
-Defaults: `scope: CPU_ONLY`, `gpu_verdict: NOT_RUN`, `xid_delta: N/A`, `sorry_count: 0`, `native_decide_count: 0`, `axioms: [propext, Classical.choice, Quot.sound]`, `broken_model_controls: [neg_ctrl_single_sector_variation_not_gauge, neg_ctrl_gravitational_split_observable, neg_ctrl_unscaled_dim_breaks_invariance, neg_ctrl_zero_factor_cancel_unsound, neg_ctrl_inverted_interval_refuted, neg_ctrl_mass_dim_not_unit_invariant, neg_ctrl_unrelated_factor_cancel_rejected]`
+Defaults: `scope: CPU_ONLY`, `gpu_verdict: BLOCKED_HARDWARE`, `xid_delta: N/A`, `sorry_count: 0`, `native_decide_count: 0`, `axioms: [propext, Classical.choice, Quot.sound]`, `broken_model_controls: [neg_ctrl_single_sector_variation_not_gauge, neg_ctrl_gravitational_split_observable, neg_ctrl_unscaled_dim_breaks_invariance, neg_ctrl_zero_factor_cancel_unsound, neg_ctrl_inverted_interval_refuted, neg_ctrl_mass_dim_not_unit_invariant, neg_ctrl_unrelated_factor_cancel_rejected]`
 
 **What this unlocks:** Instead of assuming every appearance of the speed of light `c` across electromagnetism, relativity, quantum mechanics, and gravity represents the same physical mechanism, Project AETHER keeps every speed role distinct until forced equal by explicit postulates or real experimental bounds. Even if all sectors ultimately coincide, the result is a machine-checked map showing exactly which assumptions force equality, which experiments constrain it, and which variations are unobservable unit conventions.
 
-**Current Status:** Milestones 1 through 5 are **COMPLETE** (`CPU_ONLY`, `gpu_verdict: NOT_RUN` for M1-M4, `gpu_verdict: BLOCKED_HARDWARE` for M5 live Spark GB10 `vfio-pci` quarantine, `XID_DELTA: N/A`). Milestone 6 is **PLANNED** and not yet run.
+**Current Status:** All 6 milestones (**M1 through M6**) are **COMPLETE** (`Effect: 100% (6 of 6)` on CPU MacBook ARM64 and DGX Spark Grace ARMv9; M5 live Spark GB10 `gpu_verdict: BLOCKED_HARDWARE` under `vfio-pci` quarantine, `XID_DELTA: N/A`; Pi 5 `NOT_RUN`). Published live on Zenodo at [10.5281/zenodo.25201706](https://doi.org/10.5281/zenodo.25201706) (`v1.0.1`, concept `25201213`, `DISC-20261214-010`).
 
 ## 6-Speed Decomposition & Dimensionless Invariants
 
@@ -28,7 +28,7 @@ We separate `c` into six internal sector roles and five independent dimensionles
    - Generation-encoded handles (`(epoch << 16) | idx`) rejecting stale handles even after `dag_reset` + slot reallocation.
    - Strict No-Silent-Cancellation gate (`dag_cancel`) bound directly to `NK_DIV` source `arg0`/`arg1`, rejecting cross-speed cancellation without an explicit `POSTULATE` node and rejecting zero frozen rational denominators even under `GUARD_NONZERO`.
 3. **Lean `4.36.0` Unit-Gauge & Interval Soundness ([proofs/AetherUnitGauge.lean](proofs/AetherUnitGauge.lean)):**
-   - `11` core theorems + `7` constructive broken-model negative controls (`0 sorry`, `0 native_decide`, strictly standard core axioms `[propext, Classical.choice, Quot.sound]`), plus a deliberately broken compile control ([proofs/NegativeCompileCheck.lean.in](proofs/NegativeCompileCheck.lean.in)).
+   - `11` core theorems + `9` constructive broken-model negative controls (`0 sorry`, `0 native_decide`, strictly standard core axioms `[propext, Classical.choice, Quot.sound]`), plus a deliberately broken compile control ([proofs/NegativeCompileCheck.lean.in](proofs/NegativeCompileCheck.lean.in)).
    - Proves both directions of `eta_complete_invariant_iff` (`eta(s1) = eta(s2) <-> exists k > 0, s2 = k * s1`), 4-parameter `(L, T, M, Q)` dimensional invariance, `bisectStep_preserves_bracket`, `bisectStep_halves_width`, canonical Dedekind-cut separation (`sqrtLower_le_sqrtUpper`), and `sqrt_3_4_bracket_certified`.
 4. **Cross-Node Parity & Receipt ([docs/evidence/m1_receipt.md](docs/evidence/m1_receipt.md)):**
    - Bit-exact canonical output (`AETHER_M1_DIGEST=0x55a5fb8297af40e3`) across Apple Silicon ARM64 Mach-O and DGX Spark AArch64 static ELF.
@@ -47,7 +47,7 @@ We separate `c` into six internal sector roles and five independent dimensionles
 1. **Pure-`OM-2` Relational Clock Engine ([src/aether_atemporal.om](src/aether_atemporal.om), [specs/m3_assumptions.tsv](specs/m3_assumptions.tsv)):**
    - Verifies monotonic clock-rate reparameterization invariance (`f > 0, w_j != 0`), same-sector EM cavity cancellation vs cross-sector (`EM/SR` and `GW/EM`) identifiability, Reichenbach one-way synchronization (`eps=0, 1` endpoints rejected), computed finite-tick `RatInterval` containment, and phase-wrapping aliasing vs doubled-sampling odd-tick separation.
 2. **Lean `4.36.0` Atemporal Proofs ([proofs/AetherAtemporal.lean](proofs/AetherAtemporal.lean)):**
-   - `9` core theorems + `7` signed-`Int` broken-model negative controls (`0 sorry`, `0 native_decide`, standard core axioms only), plus [proofs/NegativeCompileCheckM3.lean.in](proofs/NegativeCompileCheckM3.lean.in) failing `lean --stdin` (`exit 1`).
+   - `9` core theorems + `8` signed-`Int` broken-model negative controls (`0 sorry`, `0 native_decide`, standard core axioms only), plus [proofs/NegativeCompileCheckM3.lean.in](proofs/NegativeCompileCheckM3.lean.in) failing `lean --stdin` (`exit 1`).
 3. **Cross-Node Parity & Receipt ([docs/evidence/m3_receipt.md](docs/evidence/m3_receipt.md)):**
    - Bit-exact canonical output (`AETHER_M3_DIGEST=0xd8cdddb6788a84eb`) across Apple Silicon ARM64 Mach-O and DGX Spark AArch64 static ELF.
 
@@ -73,15 +73,19 @@ We separate `c` into six internal sector roles and five independent dimensionles
 4. **Cross-Node Parity & Receipt ([docs/evidence/m5_receipt.md](docs/evidence/m5_receipt.md)):**
    - Bit-exact canonical output (`AETHER_M5_DIGEST=0x4f8d269d102e2cc8`) across Apple Silicon ARM64 Mach-O and DGX Spark AArch64 static ELF, audited `PASS` by `Astra 6.3`.
 
-## Reproducing Milestones 1 through 5
+## Milestone 6 Verified Results (8-Class Master Ledger, OMSC01 Preprint & Live Zenodo Deposit)
+
+1. **8-Class Master Epistemological Ledger ([evidence/AETHER_MASTER_LEDGER.tsv](evidence/AETHER_MASTER_LEDGER.tsv)):**
+   - Consolidates `46` claims across all `8` classes (`1` Exact Identity: `12`, `2` Measurement Convention: `4`, `3` Numerical Artifact: `1`, `4` Observational Degeneracy: `8`, `5` Experimentally Constrained: `6`, `6` Distinguishable Deviation: `8`, `7` Formally Proved Impossibility: `5`, `8` Unresolved Hypothesis: `2`).
+2. **Self-Contained `OMSC01` Capsule & Live Zenodo Preprint ([paper/aether_light_speed_decomposition.pdf](paper/aether_light_speed_decomposition.pdf)):**
+   - Combined `112`-theorem standalone Lean `4.36.0` proof ([paper/AetherLightSpeedDecomposition.lean](paper/AetherLightSpeedDecomposition.lean), `0 sorry`, `0 native_decide`, `44` signed broken-model controls), Pure-`OM-2` 672-byte `OMSC01` capsule (`omh08_x0=0xebd3c4a290f1cd52`, `root_digest=0x9ddedbc436c21cda`, `7/7` gates, `6/6` negative controls `rc=61..66`), Antigravity two-column layout (`PRINCIPIA_LAYOUT_PASS`, `OVERFULL_HBOX=0`), and live Zenodo DOI [10.5281/zenodo.25201706](https://doi.org/10.5281/zenodo.25201706) (`DISC-20261214-010`, HTTP `200`).
+3. **End-to-End Verification ([scripts/verify_all.sh](scripts/verify_all.sh), [docs/evidence/m6_receipt.md](docs/evidence/m6_receipt.md)):**
+   - Replays M1 through M5 bit-exactly across Mac and Spark, cross-checks all `44` theorem-backed ledger rows against `proofs/*.lean` (plus `2` `OPEN_EMPIRICAL` Class 8 rows), verifies `SHA256SUMS.txt`, and passes `receipt-lint` with `0` errors.
+
+## Reproducing All Milestones (M1 through M6)
 
 ```sh
-sh scripts/verify_m1.sh
-sh scripts/verify_m2.sh
-sh scripts/verify_m3.sh
-sh scripts/verify_m4.sh
-sh scripts/verify_m5.sh
-shasum -a 256 -c docs/evidence/SHA256SUMS.txt
+sh scripts/verify_all.sh
 ```
 
 ## License & Trade Names
@@ -92,8 +96,8 @@ Licensed under [Apache-2.0 WITH LLVM-exception](LICENSE). See [NOTICE](NOTICE) f
 {
   "scope": "CPU_ONLY",
   "accelerator": "NOT_RUN",
-  "verdict": "NOT_RUN",
-  "gpu_verdict": "NOT_RUN",
+  "verdict": "BLOCKED_HARDWARE",
+  "gpu_verdict": "BLOCKED_HARDWARE",
   "xid_delta": "N/A",
   "sorry_count": 0,
   "native_decide_count": 0,

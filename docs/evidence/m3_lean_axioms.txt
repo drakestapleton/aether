@@ -14,3 +14,4 @@
 'neg_ctrl_phase_aliasing_pair' does not depend on any axioms
 'neg_ctrl_doubled_sampling_breaks_aliasing' does not depend on any axioms
 'neg_ctrl_zero_ref_clock_invalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'neg_ctrl_compensating_gw_em_baseline_masks_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

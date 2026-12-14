@@ -9,7 +9,7 @@
     3. Algebraic dependence eta1 * eta2 * eta3 = 1.
     4. Soundness of certified rational square-root & interval enclosures.
     5. Provenance cancellation soundness (nonzero factor + matching symbol).
-    6. Five constructive broken-model negative controls (neg_ctrl_*).
+    6. Nine constructive broken-model negative controls (neg_ctrl_*).
 -/
 
 /-- Exact rational number represented as `num / den` with `den > 0`. -/
@@ -498,6 +498,20 @@ theorem neg_ctrl_unrelated_factor_cancel_rejected :
   dsimp [DagDivCancelOk]
   omega
 
+/-- NC 8: Independently perturbing `eta_3 = 1` when `eta_1 = 3/2, eta_2 = 5/4` violates `eta_1*eta_2*eta_3 = 1`. -/
+theorem neg_ctrl_eta3_independent_perturbation_refuted :
+    ¬ pEq (pMul (pMul ⟨3, 2, by omega, by omega⟩ ⟨5, 4, by omega, by omega⟩) ⟨1, 1, by omega, by omega⟩) pOne := by
+  dsimp [pEq, pMul, pOne]
+  omega
+
+/-- NC 9: Ordered but incorrect bracket `[80/100, 85/100]` for `sqrt(3/4)` is refuted by `SqrtBracket`. -/
+theorem neg_ctrl_sqrt_3_4_bad_bracket_refuted :
+    let x : QRat := ⟨3, 4, by omega⟩
+    let iv : RatInterval := ⟨⟨80, 100, by omega⟩, ⟨85, 100, by omega⟩, by dsimp [qLe]; omega⟩
+    ¬ SqrtBracket x iv := by
+  dsimp [SqrtBracket, qLe, qMul, qZero]
+  omega
+
 #print axioms speed_rescale_eta_invariant
 #print axioms eta_complete_invariant_iff
 #print axioms eta3_algebraic_dependence
@@ -516,3 +530,5 @@ theorem neg_ctrl_unrelated_factor_cancel_rejected :
 #print axioms neg_ctrl_inverted_interval_refuted
 #print axioms neg_ctrl_mass_dim_not_unit_invariant
 #print axioms neg_ctrl_unrelated_factor_cancel_rejected
+#print axioms neg_ctrl_eta3_independent_perturbation_refuted
+#print axioms neg_ctrl_sqrt_3_4_bad_bracket_refuted

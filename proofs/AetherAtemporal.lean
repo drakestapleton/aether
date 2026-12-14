@@ -205,3 +205,13 @@ theorem neg_ctrl_zero_ref_clock_invalid :
 #print axioms neg_ctrl_phase_aliasing_pair
 #print axioms neg_ctrl_doubled_sampling_breaks_aliasing
 #print axioms neg_ctrl_zero_ref_clock_invalid
+
+/-- NC 8: Compensating GW/EM baseline response masks distinct `cGW/cEM` ratios (`1 != 2`). -/
+theorem neg_ctrl_compensating_gw_em_baseline_masks_ratio :
+    let cGW1 : Int := 1; let cEM1 : Int := 1; let LGW1 : Int := 1; let LEM1 : Int := 2
+    let cGW2 : Int := 2; let cEM2 : Int := 1; let LGW2 : Int := 1; let LEM2 : Int := 1
+    (cGW1 * LEM1) * (cEM2 * LGW2) = (cGW2 * LEM2) * (cEM1 * LGW1) ∧
+    cGW1 * cEM2 ≠ cGW2 * cEM1 := by
+  omega
+
+#print axioms neg_ctrl_compensating_gw_em_baseline_masks_ratio

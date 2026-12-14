@@ -16,3 +16,5 @@
 'neg_ctrl_inverted_interval_refuted' depends on axioms: [propext, Quot.sound]
 'neg_ctrl_mass_dim_not_unit_invariant' depends on axioms: [propext, Quot.sound]
 'neg_ctrl_unrelated_factor_cancel_rejected' depends on axioms: [propext, Quot.sound]
+'neg_ctrl_eta3_independent_perturbation_refuted' depends on axioms: [propext, Quot.sound]
+'neg_ctrl_sqrt_3_4_bad_bracket_refuted' depends on axioms: [propext, Quot.sound]

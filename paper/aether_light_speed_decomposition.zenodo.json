@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "Project AETHER: Sector Decomposition, Provenance Tracking, and Joint Observability of the Speed of Light",
+    "version": "1.0.1",
+    "publication_date": "2026-12-14",
+    "language": "eng",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "prereserve_doi": true,
+    "creators": [
+      {
+        "name": "Stapleton, M. Drake",
+        "orcid": "0009-0002-6890-7111",
+        "affiliation": "AIEN (Omega Principia)"
+      }
+    ],
+    "keywords": [
+      "Omega Principia",
+      "OMSC01",
+      "Speed of Light",
+      "Lean 4",
+      "Dimensional Analysis",
+      "Joint Observability"
+    ],
+    "description": "<p>Full two-column preprint for Project AETHER. Decomposes the speed of light c across six physical sectors and five independent dimensionless ratios, audited across 46 ledger claims in 8 classes with 112 verified Lean 4.36.0 theorems (0 sorry, 0 native_decide), 480-bit exact rational arithmetic, IEEE-754 f64 separation, a 1,000-point 5D parameter sweep, and blind 5-channel rational reconstruction (CPU-only Mac and Spark parity verified; live GB10 GPU BLOCKED_HARDWARE under VFIO quarantine; Pi 5 NOT_RUN). Capsule OMH08 x0=0xebd3c4a290f1cd52, root_digest=0x9ddedbc436c21cda. Sole author: M. Drake Stapleton.</p>"
+  }
+}

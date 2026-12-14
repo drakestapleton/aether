@@ -1,0 +1,82 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.52in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,microtype}
+\emergencystretch=3em
+\sloppy
+\raggedbottom
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{hidelinks,pdftitle={Project AETHER: Sector Decomposition, Provenance Tracking, and Joint Observability of the Speed of Light},pdfauthor={M. Drake Stapleton}}
+\title{\textbf{Project AETHER: Sector Decomposition, Provenance Tracking, and Joint Observability of the Speed of Light}}
+\author{M. Drake Stapleton\\AIEN (Omega Principia) \texttt{<drake@aienos.com>} \quad ORCID: 0009-0002-6890-7111}
+\date{14 December 2026 \quad (Version 1.0.1)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Does the invariance of the speed of light $c$ across electromagnetism, relativity, quantum mechanics, and gravitation emerge independently from mathematics and experiment, or is it partly embedded by normalization and silent cancellation? I present Project AETHER, a formal and computational audit that separates $c$ into six internal sector speeds ($c_{\mathrm{EM}}, c_{\mathrm{SR}}, c_{\mathrm{E}}, c_{\mathrm{GW}}, c_{\kappa}, c_{\mathrm{Q}}$) and five independent dimensionless ratios ($\eta_1, \eta_2, \eta_{\mathrm{GW}}, \eta_{\kappa}, \eta_{\mathrm{Q}}$), retaining provenance until explicit postulates or joint experiments force equality. Across five machine-checked Lean 4.36.0 modules (112 theorems, 0 \texttt{sorry}, 0 \texttt{native\_decide}, 44 signed broken-model controls) and bit-exact Mac ARM64 and Spark Grace ARMv9 exact-rational execution, I classify 46 claims across an 8-class epistemological taxonomy. I prove that Einstein's 1905 radiation-energy step cancels $c_{\mathrm{EM}}$ identically to constrain only $\eta_2 = 1$, that atemporal phase ratios and paired-projection rank determine identifiability, that IEEE-754 \texttt{f64} collapses $1 + 2^{-54} - 1$ to zero where exact 480-bit rationals solve uniquely, and that a 5D 1,000-point sweep yields 18 admissible points and 164 excluded points where individual cross-channels vanish. This manuscript is emitted directly from its verified 672-byte \texttt{OMSC01} capsule (\texttt{OMH08 x0 = 0xebd3c4a290f1cd52}, \texttt{root\_digest = 0x9ddedbc436c21cda}).
+\end{abstract}
+
+\section{Sector Decomposition and Unit-Gauge Completeness}
+To prevent silent identification of distinct physical mechanisms, I distinguish electromagnetic propagation $c_{\mathrm{EM}} = 1/\sqrt{\mu_0\varepsilon_0}$, spacetime causal slope $c_{\mathrm{SR}}$, mass-energy equivalence $c_{\mathrm{E}}$, gravitational-wave speed $c_{\mathrm{GW}}$, Einstein coupling scale $c_{\kappa}$, and quantum dispersion scale $c_{\mathrm{Q}}$. In \texttt{AetherUnitGauge.lean}, I prove that two positive speed vectors yield identical dimensionless ratios $\eta(s_1) = \eta(s_2)$ if and only if they differ by a uniform positive rescaling $s_2 = k s_1$, while $\eta_3 = c_{\mathrm{E}}/c_{\mathrm{EM}} = 1/(\eta_1\eta_2)$ is algebraically dependent. A 480-bit exact rational engine and provenance-preserving symbolic DAG enforce a strict No-Silent-Cancellation gate rejecting cross-sector cancellations lacking explicit postulates.
+
+\section{Einstein 1905, Atemporal Clocks, and Joint Rank}
+Tracing Einstein's 1905 energy derivation in \texttt{AetherEinsteinAudit.lean} shows that Branch A cancels $c_{\mathrm{EM}}$ identically and pins only $\eta_2 = 1$, whereas Branch B forces $\eta_1\eta_2 = 1$; combining both forces $c_{\mathrm{EM}} = c_{\mathrm{SR}} = c_{\mathrm{E}}$. In \texttt{AetherAtemporal.lean}, same-sector cavity clocks cancel $c_{\mathrm{EM}}$, while common-baseline cross-sector clocks recover $\eta_1$ and $\eta_{\mathrm{GW}}/\eta_1$. In \texttt{AetherJointObs.lean}, I prove full-rank log-sensitivity ($\det = 1$, rank 5) across five independent channels and rank collapse to 4 when substituting $\eta_3$.
+
+\section{Experimental Models, Dual-Pathway Audit, and Epistemological Taxonomy}
+Comparing native IEEE-754 \texttt{f64} against 480-bit exact rationals shows \texttt{f64} collapsing $2^{-54}$ perturbations into false singularity ($\det = 0.0$), while exact rationals recover $(x,y)=(-2,5)$. Across six forward observables $(O_1,\dots,O_6)$ satisfying $O_6 = -(1+O_1)O_2$, an isolated solver blindly recovered all five reduced sector ratios from $(O_1,\dots,O_6)$ alone. Table~\ref{tab:aether} summarizes the 46-claim master ledger (CPU-only Mac and Spark parity verified; live Spark GB10 GPU \texttt{BLOCKED\_HARDWARE} under VFIO quarantine; Pi 5 \texttt{NOT\_RUN}).
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}clcp{3.5cm}@{}}
+\toprule
+\textbf{Cls} & \textbf{Category} & \textbf{Cnt} & \textbf{Representative Result} \\
+\midrule
+1 & Exact Identity & 12 & $\eta_3 = 1/(\eta_1\eta_2)$; $\det J_5 = 1$ \\
+2 & Measurement Conv. & 4 & Unit-gauge invariance; Reichenbach $\varepsilon$ \\
+3 & Numerical Artifact & 1 & \texttt{f64} $2^{-54}$ collapse vs.\ exact \\
+4 & Obs.\ Degeneracy & 8 & Single-channel blindness; $O_2=O_6=0$ \\
+5 & Emp.\ Constrained & 6 & Synthetic bounds ($O_1$ through $O_6$) \\
+6 & Disting.\ Deviation & 8 & Joint 5-channel inversion; $O_6$ split \\
+7 & Proved Impossibility & 5 & Zero-factor cancel; singular kernel \\
+8 & Unresolved Hyp. & 2 & Sub-$10^{-18}$ pre-geometric origin \\
+\bottomrule
+\end{tabular}
+\caption{Project AETHER 46-claim epistemological ledger across all 8 classes.}
+\label{tab:aether}
+\end{table}
+
+\section{Decoded 10-Stage OMSC01 Chain}
+Table~\ref{tab:stages} decodes all ten hash-chained stages directly from the verified 672-byte capsule.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+\textbf{Stg} & \textbf{Role} & \textbf{C/E/NC} & \textbf{OMH08 (lo)} & \textbf{Frame Hash} \\
+\midrule
+S0 & PLAN & 46/6/0 & \texttt{0x3335dd63db1f25cc} & \texttt{0x4fea5daea67a7fd1} \\
+S1 & RESEARCH & 46/12/0 & \texttt{0x577547f260c22ea4} & \texttt{0x4c10f13b8232e891} \\
+S2 & EXPERIMENT & 46/20/0 & \texttt{0x7bb4b282e665377a} & \texttt{0x91b57b41539e54ca} \\
+S3 & NOTATE & 46/28/0 & \texttt{0x9ff41d136c084058} & \texttt{0x4ccf0736eb5ccf92} \\
+S4 & AUTHOR & 46/36/0 & \texttt{0xc43387a3f1ab493a} & \texttt{0x3872d974028baf39} \\
+S5 & CRITIQUE & 46/44/0 & \texttt{0xe872f234774e5230} & \texttt{0xc4ccc0ce9ece239f} \\
+S6 & REDTEAM & 46/46/46 & \texttt{0x0cb25cbffd1f5b41} & \texttt{0x19a447cb3c2a916c} \\
+S7 & REVIEW & 46/46/46 & \texttt{0x30f1c74882c26487} & \texttt{0xc3f2210b218ec5ab} \\
+S8 & AUDIT & 46/46/46 & \texttt{0x553131d108656e59} & \texttt{0x79bcb774b5a8c52a} \\
+S9 & PUBLISH & 46/46/46 & \texttt{0x79709c598e08792f} & \texttt{0x9ddedbc436c21cda} \\
+\bottomrule
+\end{tabular}
+\caption{Exact 10-stage OMSC01 chain decoded from the 672-byte capsule.}
+\label{tab:stages}
+\end{table}
+
+\section{Formal Soundness and AI Disclosure}
+All 112 theorems across the five standalone Lean 4.36.0 modules pass with 0 \texttt{sorry}, 0 \texttt{native\_decide}, and standard core axioms only, together with 44 signed broken-model controls, 5 negative compile checks, and 6 runtime capsule controls (exit codes 61 through 66). \textbf{AI Tooling Disclosure:} Deterministic witness execution, Lean 4 proof checking, blind-solver isolation, and fail-closed \LaTeX\ translation were executed with AI tooling inside Omega Principia; M.~Drake Stapleton is the sole author.
+
+\vspace{0.5em}\noindent\footnotesize\texttt{OMSC01 Provenance: x0=0xebd3c4a290f1cd52 | root=0x9ddedbc436c21cda | Lean4 theorems=112 (sorry=0, native\_decide=0)}
+\end{document}
