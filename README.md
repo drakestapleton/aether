@@ -1,0 +1,67 @@
+# Project AETHER: Reverse Engineering the Speed of Light
+
+Defaults: `scope: CPU_ONLY`, `gpu_verdict: NOT_RUN`, `xid_delta: N/A`, `sorry_count: 0`, `native_decide_count: 0`, `axioms: [propext, Classical.choice, Quot.sound]`, `broken_model_controls: [neg_ctrl_single_sector_variation_not_gauge, neg_ctrl_gravitational_split_observable, neg_ctrl_unscaled_dim_breaks_invariance, neg_ctrl_zero_factor_cancel_unsound, neg_ctrl_inverted_interval_refuted, neg_ctrl_mass_dim_not_unit_invariant, neg_ctrl_unrelated_factor_cancel_rejected]`
+
+**What this unlocks:** Instead of assuming every appearance of the speed of light `c` across electromagnetism, relativity, quantum mechanics, and gravity represents the same physical mechanism, Project AETHER keeps every speed role distinct until forced equal by explicit postulates or real experimental bounds. Even if all sectors ultimately coincide, the result is a machine-checked map showing exactly which assumptions force equality, which experiments constrain it, and which variations are unobservable unit conventions.
+
+**Current Status:** Milestone 1 is **COMPLETE** (`CPU_ONLY`, `gpu_verdict: NOT_RUN`, `XID_DELTA: N/A`). Milestones 2 through 6 are **PLANNED** and not yet run.
+
+## 6-Speed Decomposition & Dimensionless Invariants
+
+We separate `c` into six internal sector roles and five independent dimensionless ratios relative to `c_SR` (plus dependent `eta_3 = c_E / c_EM = 1 / (eta_1 * eta_2)`):
+
+| Symbol | Sector / Definition | Independent Ratio |
+|---|---|---|
+| `c_EM` | Electromagnetic propagation `1 / sqrt(mu_0 * eps_0)` | `eta_1 = c_EM / c_SR` |
+| `c_SR` | Spacetime causal cone `ds^2 = -c_SR^2 dt^2 + dl^2` | Reference scale |
+| `c_E` | Mass-energy equivalence `E_0 = m c_E^2` | `eta_2 = c_SR / c_E` |
+| `c_GW` | Gravitational-wave propagation speed | `eta_GW = c_GW / c_SR` |
+| `c_kappa` | Einstein coupling normalization `kappa = 8 pi G / c_kappa^4` | `eta_kappa = c_kappa / c_SR` |
+| `c_Q` | Quantum dispersion & coupling sector | `eta_Q = c_Q / c_SR` |
+
+## Milestone 1 Verified Results (Pure Seeded `OM-2` + Lean `4.36.0`)
+
+1. **Pure-`OM-2` Bounded 480-Bit Arithmetic & Interval Engine ([src/aether_bigrat.om](src/aether_bigrat.om)):**
+   - 16 x 30-bit limb exact reduced rationals with strictly disjoint storage regions (`0..95` public `BigRat`, `96..159` owned `RatInterval` endpoints, `160..175` interval scratch, `176..191` frozen DAG rationals, `384..431` `BigInt` scratch + 32-limb `mul_tmp`).
+   - Fail-closed overflow detection (`2^480 - 1` boundary passes; `(2^480 - 1)^2`, `+1`, `shl1` reject without corrupting destination), self-copy / aliasing safety, `INT64_MIN` handling, uninitialized `0/0` rejection, and certified rational `sqrt` interval bisection.
+2. **Provenance-Preserving Symbolic DAG ([src/aether_dag.om](src/aether_dag.om)):**
+   - Generation-encoded handles (`(epoch << 16) | idx`) rejecting stale handles even after `dag_reset` + slot reallocation.
+   - Strict No-Silent-Cancellation gate (`dag_cancel`) bound directly to `NK_DIV` source `arg0`/`arg1`, rejecting cross-speed cancellation without an explicit `POSTULATE` node and rejecting zero frozen rational denominators even under `GUARD_NONZERO`.
+3. **Lean `4.36.0` Unit-Gauge & Interval Soundness ([proofs/AetherUnitGauge.lean](proofs/AetherUnitGauge.lean)):**
+   - `11` core theorems + `7` constructive broken-model negative controls (`0 sorry`, `0 native_decide`, strictly standard core axioms `[propext, Classical.choice, Quot.sound]`), plus a deliberately broken compile control ([proofs/NegativeCompileCheck.lean.in](proofs/NegativeCompileCheck.lean.in)).
+   - Proves both directions of `eta_complete_invariant_iff` (`eta(s1) = eta(s2) <-> exists k > 0, s2 = k * s1`), 4-parameter `(L, T, M, Q)` dimensional invariance, `bisectStep_preserves_bracket`, `bisectStep_halves_width`, canonical Dedekind-cut separation (`sqrtLower_le_sqrtUpper`), and `sqrt_3_4_bracket_certified`.
+4. **Cross-Node Parity & Receipt ([docs/evidence/m1_receipt.md](docs/evidence/m1_receipt.md)):**
+   - Bit-exact canonical output (`AETHER_M1_DIGEST=0x55a5fb8297af40e3`) across Apple Silicon ARM64 Mach-O and DGX Spark AArch64 static ELF.
+
+## Reproducing Milestone 1
+
+```sh
+sh scripts/verify_m1.sh
+shasum -a 256 -c docs/evidence/SHA256SUMS.txt
+```
+
+## License & Trade Names
+
+Licensed under [Apache-2.0 WITH LLVM-exception](LICENSE). See [NOTICE](NOTICE) for trade-name reservations.
+
+```json
+{
+  "scope": "CPU_ONLY",
+  "accelerator": "NOT_RUN",
+  "verdict": "NOT_RUN",
+  "gpu_verdict": "NOT_RUN",
+  "xid_delta": "N/A",
+  "sorry_count": 0,
+  "native_decide_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "broken_model_controls": [
+    {"name": "neg_ctrl_single_sector_variation_not_gauge", "refuted": true},
+    {"name": "neg_ctrl_gravitational_split_observable", "refuted": true},
+    {"name": "neg_ctrl_unscaled_dim_breaks_invariance", "refuted": true},
+    {"name": "neg_ctrl_zero_factor_cancel_unsound", "refuted": true},
+    {"name": "neg_ctrl_inverted_interval_refuted", "refuted": true},
+    {"name": "neg_ctrl_mass_dim_not_unit_invariant", "refuted": true},
+    {"name": "neg_ctrl_unrelated_factor_cancel_rejected", "refuted": true}
+  ]
+}
+```

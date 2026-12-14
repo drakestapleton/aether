@@ -1,0 +1,37 @@
+# Project AETHER Taxonomy, Provenance Tags, and Sector Speed Basis
+# Result Classes (assigned per atomic claim)
+CLASS_ID	CODE	DESCRIPTION
+1	EXACT_MATH_IDENTITY	Algebraic or formal mathematical identity holding unconditionally under stated definitions
+2	MEASUREMENT_CONVENTION	Pure unit-rescaling or synchronization convention with no dimensionless physical content
+3	NUMERICAL_ARTIFACT	Discrepancy or apparent degeneracy caused by finite-precision rounding or solver tolerances
+4	OBSERVATIONAL_DEGENERACY	Distinct physical parameter vectors producing identical observables under the specified measurement set
+5	EXPERIMENTALLY_CONSTRAINED	Dimensionless combination bounded by peer-reviewed experimental data under explicit forward-model assumptions
+6	DISTINGUISHABLE_DEVIATION	Hypothetical deviation producing a measurable separation under a specified joint observable
+7	FORMALLY_PROVED_IMPOSSIBILITY	Machine-checked impossibility theorem within an explicitly bounded observable domain
+8	UNRESOLVED_HYPOTHESIS	Open question or unverified conjecture not yet settled by proof or data
+
+# Provenance Tags (assigned to every symbolic DAG node)
+TAG_ID	TAG	MEANING
+0	DEFINITION	Pure definitional abbreviation or variable binding
+1	POSTULATE	Explicit physical hypothesis (must be recorded before any cross-speed simplification)
+2	DERIVED_IDENTITY	Algebraic step justified by recorded domain guards
+3	CALIBRATION_CONVENTION	Unit-scale or clock-synchronization choice
+4	EMPIRICAL_CONSTRAINT	Experimental forward-model constraint
+
+# 6 Internal Speed Roles (1D effective speed-only unit scaling: c_i -> (lamL/lamT) * c_i)
+ROLE_ID	SYMBOL	SECTOR	DESCRIPTION
+0	c_EM	Electromagnetism	1 / sqrt(mu_0 * eps_0)
+1	c_SR	Spacetime	Causal metric speed in ds^2 = -c_SR^2 dt^2 + dl^2
+2	c_E	Inertia	Mass-energy equivalence speed in E_0 = m c_E^2
+3	c_GW	Gravitation_Wave	Linearized tensor gravitational-wave propagation speed
+4	c_kappa	Gravitation_Coupling	Einstein coupling normalization speed in kappa = 8 pi G / c_kappa^4
+5	c_Q	Quantum	Quantum dispersion and coupling sector speed
+
+# 5 Independent Dimensionless Ratios (+ 1 dependent eta_3)
+ETA_ID	SYMBOL	NUMERATOR	DENOMINATOR	INDEPENDENT
+0	eta_1	c_EM	c_SR	1
+1	eta_2	c_SR	c_E	1
+2	eta_GW	c_GW	c_SR	1
+3	eta_kappa	c_kappa	c_SR	1
+4	eta_Q	c_Q	c_SR	1
+5	eta_3	c_E	c_EM	0

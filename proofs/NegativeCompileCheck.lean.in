@@ -1,0 +1,5 @@
+-- Deliberately broken negative compilation control: must FAIL under `lean`.
+theorem broken_eta_without_scale :
+    ∀ a b c d : Int, a * d = b * c → a = b := by
+  intro a b c d h
+  exact h
