@@ -1,0 +1,12 @@
+# Project AETHER Milestone 2: Assumption & Provenance Ledger
+CLAIM_ID	SECTOR	CLASS_ID	PROVENANCE_TAG	EXPLICIT_ASSUMPTIONS	LEAN_THEOREM	NEG_CTRL
+M2_01	Einstein_1905_BranchA_Cancel	1	DERIVED_IDENTITY	Opposite-pulse symmetric energy L/2 with Doppler factors (1 -/+ v/c_EM)	einstein_branchA_cEM_cancels	neg_ctrl_branchA_allows_eta1_ne_one
+M2_02	Einstein_1905_BranchA_Eta2	1	POSTULATE	c_SR-Lorentz energy transformation with gamma!=1 derives dm*c_SR^2 = L = dm*c_E^2	einstein_branchA_from_kinetic_diff	neg_ctrl_branchA_allows_eta1_ne_one
+M2_03	Einstein_1905_BranchB_Momentum	1	POSTULATE	Boosted radiation momentum p'_+- = +-E'_+-/c_EM with gamma*v!=0 derives dm*c_EM^2 = L	einstein_branchB_from_momentum	neg_ctrl_branchB_allows_eta1_ne_one
+M2_04	Einstein_1905_AB_Combined	1	POSTULATE	Simultaneous Branch A and Branch B postulates with gamma!=1 and gamma*v!=0	einstein_branches_AB_force_universality	neg_ctrl_branchA_allows_eta1_ne_one
+M2_05	Einstein_4Momentum_Consistency	7	DERIVED_IDENTITY	Direct c_SR-Lorentz 4-momentum boost matches p'_+ = E'_+/c_EM iff c_EM = c_SR	einstein_four_momentum_consistency_iff	neg_ctrl_branchA_allows_eta1_ne_one
+M2_06	Maxwell_Lorentz_Cone	7	DERIVED_IDENTITY	Oriented forward-null cone AND simultaneous +/- null cones invariant under c_SR-boost iff c_EM = c_SR (single squared cone admits branch switch at v = 2*c_EM*c_SR^2/(c_EM^2+c_SR^2))	maxwell_both_branches_cone_invariance_iff	neg_ctrl_maxwell_branch_switch_at_v_4_5
+M2_07	Dirac_Dispersion_Split	4	DEFINITION	E^2 = p^2*c_Q_kin^2 + m^2*c_Q_rest^4 (p!=0 for massless slope; c_Q_rest=c_E only under explicit postulate)	dirac_massless_slope_independent_of_crest	neg_ctrl_dirac_kinetic_ne_rest_consistent
+M2_08	Fine_Structure_Alpha_Tag	2	CALIBRATION_CONVENTION	alpha_EM = e^2/(4*pi*eps_0*hbar*c_EM) depends on tagged c_EM and is independent of c_Q_kin when other inputs fixed	alpha_em_independent_of_cQ_kin	neg_ctrl_alpha_depends_on_tagged_cEM
+M2_09	GR_Bianchi_Conservation	1	DERIVED_IDENTITY	divG = kappa*divT with divG = 0 and constant nonzero kappa forces divT = 0 for any c_kappa, c_GW	gr_bianchi_conservation_independent_of_kappa	neg_ctrl_bianchi_allows_split_cGW_cKappa
+M2_10	GR_Newtonian_Limit	1	POSTULATE	Weak-field metric normalization Geff*c_kappa^4 = G*c_SR^2*c_E^2 (G!=0, c_kappa>0) gives Geff = G iff c_kappa^4 = c_SR^2*c_E^2, independent of c_GW	gr_newtonian_limit_coupling_iff	neg_ctrl_newtonian_limit_independent_of_cGW

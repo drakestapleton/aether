@@ -1,0 +1,6 @@
+-- Deliberately broken M2 negative compilation control: Branch A does NOT force cEM = cSR.
+theorem broken_branchA_forces_cEM_eq_cSR :
+    ∀ dm L cEM cSR cE : Int,
+      dm * (cSR * cSR) = L → L = dm * (cE * cE) → cEM = cSR := by
+  intro dm L cEM cSR cE h1 h2
+  exact h1

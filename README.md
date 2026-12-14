@@ -4,7 +4,7 @@ Defaults: `scope: CPU_ONLY`, `gpu_verdict: NOT_RUN`, `xid_delta: N/A`, `sorry_co
 
 **What this unlocks:** Instead of assuming every appearance of the speed of light `c` across electromagnetism, relativity, quantum mechanics, and gravity represents the same physical mechanism, Project AETHER keeps every speed role distinct until forced equal by explicit postulates or real experimental bounds. Even if all sectors ultimately coincide, the result is a machine-checked map showing exactly which assumptions force equality, which experiments constrain it, and which variations are unobservable unit conventions.
 
-**Current Status:** Milestone 1 is **COMPLETE** (`CPU_ONLY`, `gpu_verdict: NOT_RUN`, `XID_DELTA: N/A`). Milestones 2 through 6 are **PLANNED** and not yet run.
+**Current Status:** Milestones 1 and 2 are **COMPLETE** (`CPU_ONLY`, `gpu_verdict: NOT_RUN`, `XID_DELTA: N/A`). Milestones 3 through 6 are **PLANNED** and not yet run.
 
 ## 6-Speed Decomposition & Dimensionless Invariants
 
@@ -33,10 +33,20 @@ We separate `c` into six internal sector roles and five independent dimensionles
 4. **Cross-Node Parity & Receipt ([docs/evidence/m1_receipt.md](docs/evidence/m1_receipt.md)):**
    - Bit-exact canonical output (`AETHER_M1_DIGEST=0x55a5fb8297af40e3`) across Apple Silicon ARM64 Mach-O and DGX Spark AArch64 static ELF.
 
-## Reproducing Milestone 1
+## Milestone 2 Verified Results (Reverse-Engineering Einstein, Maxwell, Dirac & GR)
+
+1. **Pure-`OM-2` Provenance & Algebraic Audit ([src/aether_einstein_trace.om](src/aether_einstein_trace.om), [specs/m2_assumptions.tsv](specs/m2_assumptions.tsv)):**
+   - Replays Einstein 1905 Branch A (`c_EM` cancels identically, forcing `eta_2 = 1` only), Branch B (`eta_1 * eta_2 = 1`), 4-momentum consistency (`eta_1 = 1` iff direct `c_SR` boost matches `E'/c_EM`), Maxwell vs Lorentz cone invariance (including the single-wave squared-cone branch switch at `v = 4/5`), Dirac kinetic/rest separation + tagged `alpha_EM`, and GR Bianchi conservation + weak-field `G_eff/G = (c_SR^2 c_E^2)/c_kappa^4` independent of `c_GW`.
+2. **Lean `4.36.0` Split-Speed Proofs ([proofs/AetherEinsteinAudit.lean](proofs/AetherEinsteinAudit.lean)):**
+   - `12` core theorems + `8` signed-`Int` broken-model negative controls (`0 sorry`, `0 native_decide`, standard core axioms only), plus [proofs/NegativeCompileCheckM2.lean.in](proofs/NegativeCompileCheckM2.lean.in) failing `lean --stdin` (`exit 1`).
+3. **Cross-Node Parity & Receipt ([docs/evidence/m2_receipt.md](docs/evidence/m2_receipt.md)):**
+   - Bit-exact canonical output (`AETHER_M2_DIGEST=0x40decedf00346840`) across Apple Silicon ARM64 Mach-O and DGX Spark AArch64 static ELF.
+
+## Reproducing Milestones 1 and 2
 
 ```sh
 sh scripts/verify_m1.sh
+sh scripts/verify_m2.sh
 shasum -a 256 -c docs/evidence/SHA256SUMS.txt
 ```
 

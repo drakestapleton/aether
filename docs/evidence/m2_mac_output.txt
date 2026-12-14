@@ -1,0 +1,9 @@
+AETHER_M2_ENGINE_START
+PASS einstein_branchA_cEM_cancels_eta2_only
+PASS einstein_branchB_eta1_eta2_eq_one
+PASS einstein_4mom_consistency_and_dag_nc
+PASS maxwell_vs_lorentz_cone_invariance_iff
+PASS dirac_dispersion_and_alpha_provenance
+PASS gr_bianchi_newtonian_and_cGW_ckappa_split
+AETHER_M2_DIGEST=0x40decedf00346840
+AETHER_M2_PASS
