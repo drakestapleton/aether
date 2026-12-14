@@ -4,7 +4,7 @@ Defaults: `scope: CPU_ONLY`, `gpu_verdict: NOT_RUN`, `xid_delta: N/A`, `sorry_co
 
 **What this unlocks:** Instead of assuming every appearance of the speed of light `c` across electromagnetism, relativity, quantum mechanics, and gravity represents the same physical mechanism, Project AETHER keeps every speed role distinct until forced equal by explicit postulates or real experimental bounds. Even if all sectors ultimately coincide, the result is a machine-checked map showing exactly which assumptions force equality, which experiments constrain it, and which variations are unobservable unit conventions.
 
-**Current Status:** Milestones 1 through 3 are **COMPLETE** (`CPU_ONLY`, `gpu_verdict: NOT_RUN`, `XID_DELTA: N/A`). Milestones 4 through 6 are **PLANNED** and not yet run.
+**Current Status:** Milestones 1 through 4 are **COMPLETE** (`CPU_ONLY`, `gpu_verdict: NOT_RUN`, `XID_DELTA: N/A`). Milestones 5 through 6 are **PLANNED** and not yet run.
 
 ## 6-Speed Decomposition & Dimensionless Invariants
 
@@ -51,12 +51,23 @@ We separate `c` into six internal sector roles and five independent dimensionles
 3. **Cross-Node Parity & Receipt ([docs/evidence/m3_receipt.md](docs/evidence/m3_receipt.md)):**
    - Bit-exact canonical output (`AETHER_M3_DIGEST=0xd8cdddb6788a84eb`) across Apple Silicon ARM64 Mach-O and DGX Spark AArch64 static ELF.
 
-## Reproducing Milestones 1 through 3
+## Milestone 4 Verified Results (Joint Observability & Paired-Projection Rank Audit)
+
+1. **Pure-`OM-2` Exact Rational Rank & Cramer Engine ([src/aether_joint_obs.om](src/aether_joint_obs.om), [specs/m4_rank_audit.tsv](specs/m4_rank_audit.tsv)):**
+   - Fail-closed 5x5 `BigRat` Gaussian elimination (`M4_RANK_ERR = 6` on arithmetic error or 480-bit `BigInt` overflow `aether_err = 103`, explicit `bound` on all loops with `unbounded_while = 0`).
+   - Verifies partial-closure scale invariance vs two-ratio pinning, aligned polynomial truncation (`polyExact` vs `polyLin`) + geometric-series residual, rational Cramer recovery and sum/difference shadow unlock, full 5-sector Jacobian (`rank = 5`, `det = 1`), redundant `eta_3` rank collapse (`rank = 4`, `det = 0`), and edge controls (odd row swap, non-unit rational pivots, zero matrix, skipped leading column, forced overflow).
+2. **Lean `4.36.0` Joint-Observability Proofs ([proofs/AetherJointObs.lean](proofs/AetherJointObs.lean)):**
+   - `12` core theorems (including `five_sector_jacobian_bijective_det_one` with recursive Laplace `detMat` and `paired_projection_rational_cramer`) + `9` signed-`Int` broken-model negative controls (`0 sorry`, `0 native_decide`, standard core axioms only), plus [proofs/NegativeCompileCheckM4.lean.in](proofs/NegativeCompileCheckM4.lean.in) failing `lean --stdin` (`exit 1`).
+3. **Cross-Node Parity & Receipt ([docs/evidence/m4_receipt.md](docs/evidence/m4_receipt.md)):**
+   - Bit-exact canonical output (`AETHER_M4_DIGEST=0x2897759759c513c8`) across Apple Silicon ARM64 Mach-O and DGX Spark AArch64 static ELF, audited `PASS` by `Astra 6.3`.
+
+## Reproducing Milestones 1 through 4
 
 ```sh
 sh scripts/verify_m1.sh
 sh scripts/verify_m2.sh
 sh scripts/verify_m3.sh
+sh scripts/verify_m4.sh
 shasum -a 256 -c docs/evidence/SHA256SUMS.txt
 ```
 

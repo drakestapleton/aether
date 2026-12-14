@@ -1,0 +1,21 @@
+'AetherJointObs.partial_closure_scale_invariant' depends on axioms: [propext]
+'AetherJointObs.joint_two_ratios_determine_triple' depends on axioms: [propext, Quot.sound]
+'AetherJointObs.finite_order_truncation_hides_higher_term' depends on axioms: [propext, Quot.sound]
+'AetherJointObs.exact_eval_separates_truncation' depends on axioms: [propext, Quot.sound]
+'AetherJointObs.paired_projection_injective_of_det_ne_zero' depends on axioms: [propext, Quot.sound]
+'AetherJointObs.paired_projection_rational_cramer' depends on axioms: [propext, Quot.sound]
+'AetherJointObs.sum_diff_pair_identifies_both' depends on axioms: [propext, Quot.sound]
+'AetherJointObs.five_sector_jacobian_bijective_det_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AetherJointObs.five_sector_jacobian_injective' depends on axioms: [propext, Quot.sound]
+'AetherJointObs.redundant_eta3_exact_kernel_char' does not depend on any axioms
+'AetherJointObs.redundant_eta3_kernel_nontrivial' depends on axioms: [propext, Quot.sound]
+'AetherJointObs.singular_projection_has_nonzero_kernel' depends on axioms: [propext, Quot.sound]
+'AetherJointObs.neg_ctrl_common_scale_ambiguity' does not depend on any axioms
+'AetherJointObs.neg_ctrl_single_ratio_underdetermined' does not depend on any axioms
+'AetherJointObs.neg_ctrl_finite_order_masks_residual' does not depend on any axioms
+'AetherJointObs.neg_ctrl_higher_order_separates_at_nonzero' does not depend on any axioms
+'AetherJointObs.neg_ctrl_singular_paired_projection' does not depend on any axioms
+'AetherJointObs.neg_ctrl_sum_diff_individual_blind' does not depend on any axioms
+'AetherJointObs.neg_ctrl_five_sector_perturbation_detected' does not depend on any axioms
+'AetherJointObs.neg_ctrl_redundant_eta3_drops_rank' does not depend on any axioms
+'AetherJointObs.neg_ctrl_singular_kernel_shift' does not depend on any axioms

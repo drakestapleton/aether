@@ -1,0 +1,9 @@
+AETHER_M4_START
+PASS partial_closure_ambiguity
+PASS finite_order_truncation_split
+PASS paired_projection_recovery
+PASS five_sector_rank_audit
+PASS singular_jacobian_neg_ctrl
+PASS elim_edge_controls
+AETHER_M4_DIGEST=0x2897759759c513c8
+AETHER_M4_PASS

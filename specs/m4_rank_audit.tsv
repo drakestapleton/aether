@@ -1,0 +1,13 @@
+# Project AETHER Milestone 4: Joint Observability & Paired-Projection Rank Audit
+# Conceptually motivated by omega-principia Yang-Mills loop shadows (#606-#608);
+# formally proved standalone in proofs/AetherJointObs.lean.
+CLAIM_ID	SECTOR	CLASS_ID	PROVENANCE_TAG	EXPLICIT_ASSUMPTIONS	LEAN_THEOREM	NEG_CTRL
+M4_01	Partial_Closure_Scale	4	OBSERVATIONAL_DEGENERACY	Simultaneous positive scaling (k*c_EM, k*c_SR, k*c_E) with k>0 preserves positive speeds and all ratios	partial_closure_scale_invariant	neg_ctrl_common_scale_ambiguity
+M4_02	Joint_Two_Ratio_Pinning	6	DISTINGUISHABLE_DEVIATION	Observing valid nonzero eta_1 and eta_3=1/(eta_1*eta_2) with nonzero denominators uniquely determines eta_2	joint_two_ratios_determine_triple	neg_ctrl_single_ratio_underdetermined
+M4_03	Finite_Order_Truncation	4	OBSERVATIONAL_DEGENERACY	Order-1 truncation polyLin matches constant/linear terms of polyExact, isolating delta*x^2 as first separating order	finite_order_truncation_hides_higher_term	neg_ctrl_finite_order_masks_residual
+M4_04	Higher_Order_Separation	6	DISTINGUISHABLE_DEVIATION	Evaluating polyExact vs polyLin at x != 0 with delta != 0 exposes nonzero residual delta*x^2	exact_eval_separates_truncation	neg_ctrl_higher_order_separates_at_nonzero
+M4_05	Paired_Projection_Recovery	6	DISTINGUISHABLE_DEVIATION	Two linear projections with nonzero determinant (a1*b2 - a2*b1 != 0) uniquely reconstruct rational (p/q, r/s) via Cramer rule	paired_projection_rational_cramer	neg_ctrl_singular_paired_projection
+M4_06	Sum_Diff_Shadow_Unlock	6	DISTINGUISHABLE_DEVIATION	Neither sum x+y nor difference x-y alone identifies (x, y), but paired (x+y, x-y) recovers (x, y) uniquely	sum_diff_pair_identifies_both	neg_ctrl_sum_diff_individual_blind
+M4_07	Five_Sector_Full_Rank	1	DERIVED_IDENTITY	Structural ideal 5-sector log-sensitivity matrix [eta_1, eta_2, eta_GW/eta_1, eta_kappa, eta_Q] is bijective with det = 1 and rank = 5	five_sector_jacobian_bijective_det_one	neg_ctrl_five_sector_perturbation_detected
+M4_08	Redundant_Eta3_Rank_Drop	4	OBSERVATIONAL_DEGENERACY	Replacing GW channel with algebraic identity eta_3 = 1/(eta_1*eta_2) yields exact 1D kernel in uGW while pinning other 4 coordinates	redundant_eta3_exact_kernel_char	neg_ctrl_redundant_eta3_drops_rank
+M4_09	Singular_Jacobian_Kernel	7	DERIVED_IDENTITY	Zero determinant a1*b2 - a2*b1 = 0 with (a1, b1) != (0, 0) yields explicit nonzero kernel vector (b1, -a1) in nullspace	singular_projection_has_nonzero_kernel	neg_ctrl_singular_kernel_shift

@@ -1,0 +1,8 @@
+-- Negative compile check M4: must be REJECTED by Lean 4.36.0
+-- Attempts to prove paired projection injectivity when determinant is zero (a1=2, b1=4, a2=3, b2=6).
+
+theorem broken_singular_projection_injective
+    (hL1 : (2 : Int) * 1 + 4 * 1 = 2 * 5 + 4 * (-1))
+    (hL2 : (3 : Int) * 1 + 6 * 1 = 3 * 5 + 6 * (-1)) :
+    (1 : Int) = 5 := by
+  omega
